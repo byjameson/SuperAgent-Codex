@@ -15,11 +15,15 @@ SuperAgent for **OpenAI Codex** — a local-first memory and lossless archive pl
 
 **No second LLM. No embeddings. No network calls. No telemetry. Zero runtime dependencies.** Data lives locally in SQLite under `~/.superagent/engine` (override with `ADAPTIVE_MEMORY_DIR` / `SUPERAGENT_DIR`).
 
+**Why SuperAgent?** No second LLM, deterministic compaction, and lossless recall — [read the differentiator](https://github.com/byjameson/SuperAgent-OpenCode/blob/main/docs/WHY_SUPERAGENT.md).
+
 Main project (OpenCode plugin + shared core): [byjameson/SuperAgent-OpenCode](https://github.com/byjameson/SuperAgent-OpenCode). DeepSeek Harness sibling: [byjameson/SuperAgent-DSH](https://github.com/byjameson/SuperAgent-DSH).
 
 ## Install
 
 ```sh
+npx superagent-codex                    # one-command installer
+# or:
 codex plugin marketplace add byjameson/SuperAgent-Codex
 codex plugin add superagent@superagent-marketplace
 ```
@@ -41,6 +45,8 @@ codex plugin add superagent@superagent-marketplace
 ```
 
 The npm package also exposes the compiled adapter modules for programmatic use: `superagent-codex`, `superagent-codex/hook`, `superagent-codex/mcp`, `superagent-codex/plugin`, and `superagent-codex/core`.
+
+Validated live with Codex CLI `0.179.0` on OpenAI (desktop app auth, isolated `CODEX_HOME`): MCP `memory` stored a project fact and a fresh session recalled it without tools (`0` adapter errors). See [`docs/CODEX_LIVE_E2E.md`](https://github.com/byjameson/SuperAgent-OpenCode/blob/main/docs/CODEX_LIVE_E2E.md).
 
 Restart Codex and review/trust the plugin's hooks (`/hooks` in the CLI, or Settings → Hooks in the desktop app). Plugin-bundled hooks are not trusted automatically.
 
@@ -76,7 +82,7 @@ Configuration is read from `<dataDir>/config.json` (see the main repository's [`
 
 - Local SQLite only; no network calls or telemetry from the core or adapter.
 - Archive is lossless by default; enable `retention.redactSecrets` in config for pattern-based secret redaction at ingest.
-- The database and plain backups are not encrypted; use OS disk encryption for at-rest protection.
+- The database and plain backups are not encrypted; use OS disk encryption for at-rest protection. See the [security audit and encryption options](https://github.com/byjameson/SuperAgent-OpenCode/blob/main/docs/SECURITY_AUDIT.md).
 - Memory/tool writes cannot self-assign user/project trust or pin records without grounding in an original user message or archived output.
 
 ## Connect & support
