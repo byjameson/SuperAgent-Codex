@@ -2,6 +2,7 @@
 
 **A 2027 gift to humanity by Gökhan Çava.**
 
+[![npm](https://img.shields.io/npm/v/superagent-codex.svg)](https://www.npmjs.com/package/superagent-codex)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 SuperAgent for **OpenAI Codex** — a local-first memory and lossless archive plugin (MCP server + lifecycle hooks) for Codex sessions.
@@ -29,6 +30,16 @@ git clone https://github.com/byjameson/SuperAgent-Codex
 codex plugin marketplace add ./SuperAgent-Codex
 codex plugin add superagent@superagent-marketplace
 ```
+
+Also published on npm as [`superagent-codex`](https://www.npmjs.com/package/superagent-codex) (the package root contains the marketplace catalog and plugin):
+
+```sh
+npm install superagent-codex
+codex plugin marketplace add ./node_modules/superagent-codex
+codex plugin add superagent@superagent-marketplace
+```
+
+The npm package also exposes the compiled adapter modules for programmatic use: `superagent-codex`, `superagent-codex/hook`, `superagent-codex/mcp`, `superagent-codex/plugin`, and `superagent-codex/core`.
 
 Restart Codex and review/trust the plugin's hooks (`/hooks` in the CLI, or Settings → Hooks in the desktop app). Plugin-bundled hooks are not trusted automatically.
 

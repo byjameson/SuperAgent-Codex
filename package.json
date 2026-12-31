@@ -1,0 +1,64 @@
+{
+  "name": "superagent-codex",
+  "version": "0.1.0",
+  "description": "SuperAgent for OpenAI Codex — local-first structured memory, lossless SQLite/FTS5 archive and memory/history tools (MCP server + lifecycle hooks). A 2027 gift to humanity by Gökhan Çava.",
+  "author": "Gökhan Çava <gokhancava@gmail.com>",
+  "license": "MIT",
+  "type": "module",
+  "main": "./plugins/superagent/dist/adapters/codex/index.js",
+  "types": "./plugins/superagent/dist/adapters/codex/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./plugins/superagent/dist/adapters/codex/index.d.ts",
+      "default": "./plugins/superagent/dist/adapters/codex/index.js"
+    },
+    "./hook": {
+      "types": "./plugins/superagent/dist/adapters/codex/hook.d.ts",
+      "default": "./plugins/superagent/dist/adapters/codex/hook.js"
+    },
+    "./mcp": {
+      "types": "./plugins/superagent/dist/adapters/codex/mcp-server.d.ts",
+      "default": "./plugins/superagent/dist/adapters/codex/mcp-server.js"
+    },
+    "./plugin": {
+      "types": "./plugins/superagent/dist/adapters/codex/plugin.d.ts",
+      "default": "./plugins/superagent/dist/adapters/codex/plugin.js"
+    },
+    "./core": {
+      "types": "./plugins/superagent/dist/core/index.d.ts",
+      "default": "./plugins/superagent/dist/core/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    ".agents",
+    "plugins/superagent",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "codex",
+    "openai-codex",
+    "codex-plugin",
+    "superagent",
+    "ai-agents",
+    "agent-memory",
+    "context-engineering",
+    "sqlite",
+    "llm"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/byjameson/SuperAgent-Codex.git"
+  },
+  "homepage": "https://github.com/byjameson/SuperAgent-Codex#readme",
+  "bugs": {
+    "url": "https://github.com/byjameson/SuperAgent-Codex/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
