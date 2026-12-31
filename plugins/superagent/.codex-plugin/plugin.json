@@ -1,0 +1,21 @@
+{
+  "name": "superagent",
+  "version": "0.1.0",
+  "description": "SuperAgent for OpenAI Codex: local-first structured memory, lossless SQLite/FTS5 archive and memory/history tools.",
+  "author": {
+    "name": "Gökhan Çava",
+    "email": "gokhancava@gmail.com",
+    "url": "https://github.com/byjameson"
+  },
+  "license": "MIT",
+  "mcpServers": "./.mcp.json",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "SuperAgent",
+    "shortDescription": "Persistent memory and lossless archive for Codex sessions",
+    "longDescription": "Adds workspace-scoped memory tools (memory, memory_search, history) and Codex lifecycle hooks that journal prompts, inject a small memory block and archive tool outputs losslessly. Local SQLite/FTS5; no second LLM, no embeddings, no telemetry.",
+    "developerName": "Gökhan Çava",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"]
+  }
+}
