@@ -11,10 +11,11 @@ SuperAgent for **OpenAI Codex** — a local-first memory and lossless archive pl
 - `memory_search` — full-text search (SQLite FTS5) over stored memory records.
 - `history` — search and retrieve original archived messages and tool outputs losslessly.
 - Lifecycle hooks journal prompts, inject a small project-scoped memory block, archive tool outputs, track touched files, and verify memory on session end.
+- **Unlock your models with SuperAgent.** Keep long sessions inside your model's context window with local-first memory and a lossless archive. The shared engine powers the OpenCode plugin, where a measured real-provider run recovered requests rejected as too large: baseline 1/4 aborted with `400 context_length_exceeded`; plugin 4/4 with 0 rejections ([measurement](https://github.com/byjameson/SuperAgent-OpenCode/blob/main/docs/BENCHMARK_REJECTION_RECOVERY.md)).
 
 **No second LLM. No embeddings. No network calls. No telemetry. Zero runtime dependencies.** Data lives locally in SQLite under `~/.superagent/engine` (override with `ADAPTIVE_MEMORY_DIR` / `SUPERAGENT_DIR`).
 
-Main project (OpenCode plugin + shared core): [byjameson/SuperAgent](https://github.com/byjameson/SuperAgent). DeepSeek Harness sibling: [byjameson/SuperAgent-DSH](https://github.com/byjameson/SuperAgent-DSH).
+Main project (OpenCode plugin + shared core): [byjameson/SuperAgent-OpenCode](https://github.com/byjameson/SuperAgent-OpenCode). DeepSeek Harness sibling: [byjameson/SuperAgent-DSH](https://github.com/byjameson/SuperAgent-DSH).
 
 ## Install
 
@@ -58,7 +59,7 @@ plugins/superagent/
 
 ## Configuration
 
-Configuration is read from `<dataDir>/config.json` (see the main repository's [`examples/config.json`](https://github.com/byjameson/SuperAgent/blob/main/examples/config.json)) or `ADAPTIVE_MEMORY_CONFIG`. Data dir defaults to `~/.superagent/engine`; set `ADAPTIVE_MEMORY_DIR` in the environment or in `.mcp.json`/hooks if you want a custom location.
+Configuration is read from `<dataDir>/config.json` (see the main repository's [`examples/config.json`](https://github.com/byjameson/SuperAgent-OpenCode/blob/main/examples/config.json)) or `ADAPTIVE_MEMORY_CONFIG`. Data dir defaults to `~/.superagent/engine`; set `ADAPTIVE_MEMORY_DIR` in the environment or in `.mcp.json`/hooks if you want a custom location.
 
 ## Compaction and system prompt behavior
 

@@ -1,7 +1,7 @@
 {
   "name": "superagent-codex",
-  "version": "0.1.2",
-  "description": "SuperAgent for OpenAI Codex — local-first structured memory, lossless SQLite/FTS5 archive and memory/history tools (MCP server + lifecycle hooks). A 2027 gift to humanity by Gökhan Çava.",
+  "version": "0.1.3",
+  "description": "SuperAgent for OpenAI Codex ? unlock your models with local-first structured memory, lossless archive, and memory/history tools (MCP server + lifecycle hooks). A 2027 gift to humanity by G?khan ?ava.",
   "author": "Gökhan Çava <gokhancava@gmail.com>",
   "license": "MIT",
   "type": "module",
