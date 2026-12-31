@@ -60,6 +60,11 @@ plugins/superagent/
 
 Configuration is read from `<dataDir>/config.json` (see the main repository's [`examples/config.json`](https://github.com/byjameson/SuperAgent/blob/main/examples/config.json)) or `ADAPTIVE_MEMORY_CONFIG`. Data dir defaults to `~/.superagent/engine`; set `ADAPTIVE_MEMORY_DIR` in the environment or in `.mcp.json`/hooks if you want a custom location.
 
+## Compaction and system prompt behavior
+
+- Native Codex compaction is unchanged; this plugin has no compaction hook and does not disable or replace it.
+- The host system prompt is not replaced. The memory block is injected as hook `additionalContext` on `UserPromptSubmit`.
+
 ## Limitations
 
 - Codex hooks can add context but cannot rewrite the outgoing request or replace native compaction (unlike the OpenCode plugin's context compiler and deterministic compaction replacement). This adapter focuses on durable memory, lossless archive and recall.
