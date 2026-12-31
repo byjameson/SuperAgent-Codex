@@ -46,7 +46,7 @@ codex plugin add superagent@superagent-marketplace
 
 The npm package also exposes the compiled adapter modules for programmatic use: `superagent-codex`, `superagent-codex/hook`, `superagent-codex/mcp`, `superagent-codex/plugin`, and `superagent-codex/core`.
 
-Validated live with Codex CLI `0.179.0` on OpenAI (desktop app auth, isolated `CODEX_HOME`): MCP `memory` stored a project fact and a fresh session recalled it without tools (`0` adapter errors). See [`docs/CODEX_LIVE_E2E.md`](https://github.com/byjameson/SuperAgent-OpenCode/blob/main/docs/CODEX_LIVE_E2E.md).
+Validated live with Codex CLI `0.179.0` on OpenAI (desktop app auth, isolated `CODEX_HOME`): MCP `memory` stored a project fact and a fresh session recalled it without tools (`0` adapter errors); PostToolUse large-output compression was verified live with a lowered threshold (archive note replaces tool output, full original archived). See [`docs/CODEX_LIVE_E2E.md`](https://github.com/byjameson/SuperAgent-OpenCode/blob/main/docs/CODEX_LIVE_E2E.md).
 
 Restart Codex and review/trust the plugin's hooks (`/hooks` in the CLI, or Settings → Hooks in the desktop app). Plugin-bundled hooks are not trusted automatically.
 
@@ -69,8 +69,9 @@ Configuration is read from `<dataDir>/config.json` (see the main repository's [`
 
 ## Compaction and system prompt behavior
 
-- Native Codex compaction is unchanged; this plugin has no compaction hook and does not disable or replace it.
-- The host system prompt is not replaced. The memory block is injected as hook `additionalContext` on `UserPromptSubmit`.
+- Native Codex compaction stays active (summary LLM not replaced). `PreCompact`/`PostCompact` hooks record compaction lifecycle metrics; `SessionStart` with `source: "compact"` re-injects the project memory block via `additionalContext` (`codex.injectMemoryOnCompact`, default `true`).
+- `PostToolUse` compresses very large tool outputs into an archive note via Codex hook `decision: "block"` feedback (`codex.compressToolOutputs`, default `true`; threshold `codex.compressToolOutputChars`, default `20000`); the note says the tool already ran and is not a failure, and the original stays in the lossless archive (`history` tool). This reduces in-flight context growth but does not rewrite older history or replace compaction summaries.
+- The host system prompt is not replaced. The memory block is injected as hook `additionalContext` on `UserPromptSubmit` and after compaction.
 
 ## Limitations
 
