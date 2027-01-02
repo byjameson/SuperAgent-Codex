@@ -408,7 +408,10 @@ export function createCodexMcpServer(env = process.env) {
         return { projectId: ctx.projectId, sessionId: ctx.sessionId, branchId: ctx.sessionId ?? undefined, agent: "codex", projectDir: ctx.projectDir };
     };
     const executeTool = (name, input) => {
-        getEngine();
+        const e = getEngine();
+        if (!e.cfg.enabled) {
+            return { content: JSON.stringify({ ok: false, error: "SuperAgent is disabled (enabled: false)" }), isError: true };
+        }
         const ctx = toolContext();
         if (name === "memory")
             return toolService.memory(input, ctx);
@@ -440,6 +443,8 @@ export function createCodexMcpServer(env = process.env) {
             if (msg.method === "ping")
                 return respond({});
             if (msg.method === "tools/list") {
+                if (!getEngine().cfg.enabled)
+                    return respond({ tools: [] });
                 return respond({
                     tools: Object.values(MEMORY_TOOL_SCHEMAS).map((t) => ({ name: t.name, description: t.description, inputSchema: t.inputSchema })),
                 });
