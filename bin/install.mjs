@@ -7,7 +7,21 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
-const quoteArg = (value) => (/[\s"]/u.test(value) ? `"${value.replace(/"/g, '\\"')}"` : value);
+function runCommand(command, commandArgs) {
+  const useCmd =
+    process.platform === "win32" &&
+    (/\.(cmd|bat)$/i.test(command) || (!/[\\/]/.test(command) && !/\.[A-Za-z0-9]+$/.test(command)));
+  if (useCmd) {
+    const quote = (value) => `"${String(value).replace(/"/g, '""').replace(/%/g, "%%")}"`;
+    const line = `"${[command, ...commandArgs].map(quote).join(" ")}"`;
+    return spawnSync(process.env.ComSpec || "cmd.exe", ["/d", "/s", "/c", line], {
+      stdio: "inherit",
+      windowsVerbatimArguments: true,
+    });
+  }
+  return spawnSync(command, commandArgs, { stdio: "inherit" });
+}
+
 const args = process.argv.slice(2);
 if (args.includes("--help") || args.includes("-h")) {
   console.log("Usage: npx superagent-codex [--codex <path>]");
@@ -18,7 +32,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const idx = args.indexOf("--codex");
 const codexBin = (idx >= 0 && args[idx + 1]) || process.env.CODEX_BIN || "codex";
 const run = (cmdArgs) => {
-  const r = spawnSync([quoteArg(codexBin), ...cmdArgs.map(quoteArg)].join(" "), { stdio: "inherit", shell: true });
+  const r = runCommand(codexBin, cmdArgs);
   return r.status ?? 1;
 };
 if (run(["--version"]) !== 0) {
