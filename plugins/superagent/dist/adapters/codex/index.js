@@ -30,8 +30,9 @@ export const CODEX_SESSION_META_KEY = "codex_session_context";
 const MAX_TRACKED_FILE_BYTES = 2_000_000;
 const MEMORY_USAGE_HINT = "Keep `memory` current (update/merge, never duplicate; maintain Goals/Subgoals and task progress; supersede/invalidate/archive obsolete, contradictory, or nonsense records instead of keeping them active). Use `memory_search` for records not shown, and `history` for original messages/archived tool output.";
 export function codexProjectId(projectDir) {
-    const normalized = projectDir.replace(/\\/g, "/").replace(/\/+$/, "").toLowerCase();
-    return `dir_${sha256(normalized).slice(0, 16)}`;
+    const normalized = projectDir.replace(/\\/g, "/").replace(/\/+$/, "");
+    const key = process.platform === "win32" || process.platform === "darwin" ? normalized.toLowerCase() : normalized;
+    return `dir_${sha256(key).slice(0, 16)}`;
 }
 export function buildCodexMemoryContext(blockText) {
     return `<adaptive-memory>\n${blockText}\n${MEMORY_USAGE_HINT}\n</adaptive-memory>`;
@@ -315,7 +316,8 @@ export function handleCodexHook(rawEvent, env = process.env) {
                     const archiveHint = archivedId
                         ? ` The original output (${archivedChars} chars) is archived losslessly; retrieve it with the history tool: action:"retrieve", ref:"tool:${archivedId}".`
                         : "";
-                    return { output: { decision: "block", reason: `${loopWarning.text}${archiveHint}` } };
+                    if (archivedId)
+                        return { output: { decision: "block", reason: `${loopWarning.text}${archiveHint}` } };
                 }
             }
             if (cfg.codex.compressToolOutputs && archivedId && archivedChars > cfg.codex.compressToolOutputChars) {
